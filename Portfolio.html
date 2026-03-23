@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Portfolio – Mr. Negusu GEBRMICHAEL</title>
+<style>
+body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; margin:0; padding:0; background:#f0f8ff; color:#333; display:none; }
+header { background:#1e90ff; color:#fff; padding:2rem; text-align:center; display:none; }
+header h1 { margin:0; font-size:2rem; }
+nav { text-align:center; margin-top:1rem; }
+nav a { margin:0 0.3rem; padding:6px 12px; background:#104e8b; border-radius:5px; text-decoration:none; color:#fff; transition:0.3s; font-weight:bold; }
+nav a:hover { background:#1e90ff; }
+section { padding:2rem; max-width:1100px; margin:auto; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); display:none; }
+h2 { color:#1e90ff; border-bottom:2px solid #1e90ff; padding-bottom:0.5rem; margin-bottom:1rem; text-align:center; }
+h3.section-title { margin-top:2rem; padding:0.5rem; border-radius:5px; color:#fff; }
+button.accordion { width:100%; text-align:left; padding:0.8rem 1rem; font-size:1rem; border:none; border-radius:5px; cursor:pointer; margin-bottom:0.3rem; transition:0.3s; color:#fff; font-weight:bold; opacity:0; transform:translateY(-20px); }
+div.panel { max-height:0; overflow:hidden; transition:max-height 0.5s ease, opacity 0.5s ease, transform 0.5s ease; background:#e6f2ff; padding-left:1rem; border-radius:0 5px 5px 0; margin-bottom:0.5rem; }
+div.panel p { margin:0.5rem 0; }
+input[type=text], select, input[type=file] { padding:0.3rem; margin:0.3rem 0; border-radius:5px; border:1px solid #ccc; width:95%; }
+button.logout { margin:1.5rem auto; display:block; background:#104e8b; color:white; border:none; padding:0.6rem 1rem; border-radius:5px; cursor:pointer; transition:0.3s; width:140px; font-weight:bold; display:none; }
+button.logout:hover { background:#1e90ff; }
+#userPic { max-width:120px; border-radius:50%; display:block; margin:1rem auto; }
+footer { text-align:center; margin-top:2rem; padding:1rem 0; background:#1e90ff; color:white; font-size:0.9rem; box-shadow:0 -2px 5px rgba(0,0,0,0.1); display:none; }
+.completed { text-decoration:line-through; opacity:0.8; }
+@media(max-width:768px){ nav a { display:block; margin:0.3rem 0; } section { padding:1rem; } }
+</style>
+</head>
+<body>
+
+<header id="mainHeader">
+<img id="userPic" src="img/negusu1.jpg" alt="Negusu GEBRMICHAEL">
+<h1>Web Portfolio – Mr. Negusu GEBRMICHAEL</h1>
+<nav>
+  <a href="index.html">Home</a>
+  <a href="about.html">About</a>
+  <a href="portfolio.html">Portfolio</a>
+  <a href="contact.html">Contact</a>
+  <a href="https://www.linkedin.com/in/gebrmichael-negusu-worku-1319a6232/" target="_blank">LinkedIn</a>
+  <a href="https://github.com/negusuworku?tab=repositories" target="_blank">GitHub</a>
+</nav>
+</header>
+
+<section id="portfolioSection">
+<h2>Portfolio Projects</h2>
+<div id="accordionContainer"></div>
+</section>
+
+<button class="logout" id="logoutBtn" onclick="logout()">Logout</button>
+<footer id="footer">Web Portfolio – Mr. Negusu GEBRMICHAEL | <span id="currentDateTime"></span></footer>
+
+<script>
+// ===== LOGIN CHECK =====
+window.onload = function(){
+  if(localStorage.getItem('loggedIn')==='true'){
+    document.getElementById('mainHeader').style.display='block';
+    document.getElementById('portfolioSection').style.display='block';
+    document.getElementById('logoutBtn').style.display='block';
+    document.getElementById('footer').style.display='block';
+    document.body.style.display='block';
+  } else {
+    location.href='index.html';
+  }
+};
+
+// ===== LOGOUT =====
+function logout(){
+  localStorage.removeItem('loggedIn');
+  location.href='index.html';
+}
+
+// ===== FOOTER DATE =====
+function updateFooterDateTime(){
+  const now=new Date();
+  const options={ weekday:'short', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' };
+  document.getElementById('currentDateTime').textContent=now.toLocaleString('en-GB', options);
+}
+setInterval(updateFooterDateTime,1000);
+updateFooterDateTime();
+
+// ===== PORTFOLIO DATA =====
+const sections = [
+  { title:'Completed Projects', color:'#1e90ff', projects:['Project 1','Project 2','Project 3','Project 4','Project 5','Project 6','Project 7','Project 8','Project 9','Project 10']},
+  { title:'Other Products', color:'#1e90ff', projects:['Product 1','Product 2','Product 3','Product 4','Product 5','Product 6','Product 7','Product 8','Product 9','Product 10']},
+  { title:'Remaining Courses', color:'#fd7e14', projects:['Remaining Course 1','Remaining Course 2','Remaining Course 3']},
+  { title:'Current Course', color:'#1e90ff', projects:['Currently Happening Course']}
+];
+
+// ===== GENERATE ACCORDIONS =====
+const container=document.getElementById('accordionContainer');
+sections.forEach(section=>{
+  const secTitle=document.createElement('h3');
+  secTitle.className='section-title';
+  secTitle.textContent=section.title;
+  secTitle.style.backgroundColor=section.color;
+  container.appendChild(secTitle);
+
+  section.projects.forEach((proj,i)=>{
+    const btn=document.createElement('button');
+    btn.className='accordion';
+    btn.textContent=proj;
+    btn.style.backgroundColor=section.color;
+    container.appendChild(btn);
+
+    const panel=document.createElement('div');
+    panel.className='panel';
+    panel.innerHTML=`
+      <p contenteditable="true" data-key="desc_${proj.replace(/\s+/g,'_')}">Add description for ${proj}</p>
+      <p>Completed: 
+        <select data-key="comp_${proj.replace(/\s+/g,'_')}">
+          <option value="No">No</option>
+          <option value="Yes">Yes</option>
+        </select>
+      </p>
+      <p>Upload File: <input type="file" onchange="handleFileUpload(this,'${proj.replace(/\s+/g,'_')}')"></p>
+      <div id="files_${proj.replace(/\s+/g,'_')}"></div>
+    `;
+    container.appendChild(panel);
+
+    setTimeout(()=>{ btn.style.opacity='1'; btn.style.transform='translateY(0)'; }, 100*i);
+  });
+});
+
+// ===== ACCORDION TOGGLE =====
+Array.from(document.getElementsByClassName('accordion')).forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    Array.from(document.getElementsByClassName('accordion')).forEach(b=>{ if(b!==btn) b.nextElementSibling.style.maxHeight=null; });
+    const panel=btn.nextElementSibling;
+    if(panel.style.maxHeight){
+      panel.style.maxHeight=null;
+      panel.style.opacity=0;
+      panel.style.transform='translateY(-20px)';
+    } else {
+      panel.style.maxHeight=panel.scrollHeight+'px';
+      panel.style.opacity=1;
+      panel.style.transform='translateY(0)';
+    }
+  });
+});
+
+// ===== AUTO-SAVE & HIGHLIGHT =====
+document.addEventListener('input', e=>{
+  if(e.target.matches('[contenteditable][data-key]')) localStorage.setItem(e.target.dataset.key,e.target.textContent);
+});
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('[data-key]').forEach(el=>{
+    const saved=localStorage.getItem(el.dataset.key);
+    if(saved) el.value!==undefined ? el.value=saved : el.textContent=saved;
+    if(el.tagName==='SELECT'){
+      el.addEventListener('change', ()=>{ localStorage.setItem(el.dataset.key,el.value); highlightCompleted(el); });
+      highlightCompleted(el);
+    }
+  });
+});
+
+function highlightCompleted(sel){
+  const btn=sel.closest('.panel').previousElementSibling;
+  if(sel.value==='Yes') btn.classList.add('completed');
+  else btn.classList.remove('completed');
+}
+
+// ===== FILE UPLOAD PREVIEW =====
+function handleFileUpload(input,key){
+  if(input.files.length>0){
+    const container=document.getElementById('files_'+key);
+    container.innerHTML='';
+    Array.from(input.files).forEach(file=>{
+      const reader=new FileReader();
+      reader.onload=function(e){
+        const a=document.createElement('a');
+        a.href=e.target.result; a.download=file.name; a.textContent=file.name;
+        a.style.display='block';
+        container.appendChild(a);
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+}
+</script>
+</body>
+</html>

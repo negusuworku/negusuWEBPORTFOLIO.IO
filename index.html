@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Portfolio – Mr. Negusu GEBRMICHAEL</title>
+</head>
+<body style="margin:0; padding:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#f0f8ff; display:flex; flex-direction:column; align-items:center; min-height:100vh;">
+
+<!-- LOGIN BOX -->
+<div id="loginBox" style="display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; animation:fadeBounce 1s ease; max-width:500px; margin:auto; width:100%; padding:2rem; box-shadow:0 8px 20px rgba(0,0,0,0.2); background:white; border-radius:10px;">
+  <h2 style="color:#1e90ff; margin-bottom:1rem; text-align:center;">Login to Access Portfolio</h2>
+
+  <!-- Profile Image Preview -->
+  <img id="profilePreview" src="img/negusu1.jpg" alt="Profile Preview" style="border-radius:50%; width:180px; height:180px; margin-bottom:1rem; box-shadow:0 4px 15px rgba(0,0,0,0.2); object-fit:cover;">
+
+  <!-- Upload new image -->
+  <input type="file" id="profileImage" accept="image/*" style="margin-bottom:1rem;" onchange="previewProfileImage(this)">
+
+  <!-- Username & Password -->
+  <input type="text" id="username" placeholder="Username" style="padding:0.5rem; margin:0.3rem 0; border-radius:5px; border:1px solid #ccc; width:100%;">
+  <input type="password" id="password" placeholder="Password" style="padding:0.5rem; margin:0.3rem 0; border-radius:5px; border:1px solid #ccc; width:100%;">
+
+  <button onclick="login()" style="padding:0.6rem 1rem; font-size:1rem; cursor:pointer; border-radius:5px; background:#104e8b; color:#fff; border:none; font-weight:bold; margin-top:0.5rem; width:100%;" onmouseover="this.style.background='#1e90ff'" onmouseout="this.style.background='#104e8b'">Login</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent" style="display:none; width:100%;">
+
+<!-- HEADER -->
+<header style="background:#1e90ff; color:white; text-align:center; padding:2rem; width:100%;">
+<h1 style="margin:0; font-size:2.2rem;">Web Portfolio</h1>
+<h2 style="margin:5px 0 15px 0; font-size:1.2rem;">Mr. Negusu GEBRMICHAEL</h2>
+<div>
+<a href="index.html" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">Home</a>
+<a href="about.html" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">About</a>
+<a href="portfolio.html" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">Portfolio</a>
+<a href="contact.html" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">Contact</a>
+<a href="https://www.linkedin.com/in/gebrmichael-negusu-worku-1319a6232/" target="_blank" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">LinkedIn</a>
+<a href="https://github.com/negusuworku" target="_blank" style="margin:5px;padding:8px 14px;background:#104e8b;color:white;border-radius:5px;text-decoration:none;" onmouseover="this.style.background='#00bfff'" onmouseout="this.style.background='#104e8b'">GitHub</a>
+</div>
+</header>
+
+<!-- REFLECTION SECTION -->
+<section style="padding:2rem; max-width:1000px; margin:2rem auto; background:white; border-radius:10px; box-shadow:0 4px 15px rgba(0,0,0,0.1); line-height:1.7; text-align:justify;">
+<h2 style="text-align:center; color:#1e90ff; margin-bottom:1.5rem; font-size:2rem;">Reflection</h2>
+
+<p>The Digital Media and Web Development course has been a transformative experience, significantly enhancing both my technical skills and professional capabilities. Through structured assignments, comprehensive projects, and hands-on exercises, I developed the ability to approach digital challenges strategically, emphasizing meticulous planning, time management, and attention to detail. Designing my portfolio website and selecting 10 key portfolio pieces allowed me to apply these principles practically, reinforcing the importance of professional branding and effective communication. This process also strengthened my networking abilities, particularly in crafting tailored messages across platforms such as LinkedIn, ensuring that my work is presented clearly and professionally to diverse audiences.</p>
+
+<p>Throughout the program, I gained extensive experience with industry-standard software and digital tools, each contributing to specific competencies. Tools such as Figma and Canva enabled me to design high-fidelity wireframes, mockups, and visually compelling graphics, forming the foundation for effective UI/UX solutions. Adobe Illustrator allowed the creation of precise vector graphics, infographics, and marketing materials, enhancing the visual quality and professionalism of my portfolio and digital communications.</p>
+
+<p>Proficiency in Dreamweaver, HTML, CSS, JavaScript, and PHP empowered me to develop dynamic, responsive websites, integrating front-end design with back-end functionality, ensuring cross-platform compatibility, and implementing interactive features. These skills were reinforced by applying advanced web design principles and e-commerce platforms through WordPress and Shopify, allowing me to build functional, user-friendly websites with fully managed content and seamless navigation.</p>
+
+<p>Equally important was the focus on analytics and optimization. Tools such as SEMrush, Moz Analytics, and Hotjar equipped me to evaluate website performance, optimize content for search engines, and analyze user behavior. Coupled with Sprout Social and project management platforms like Excel, Google Workspace, and Trello, I was able to manage multiple assignments efficiently, monitor deadlines, and coordinate collaborative projects with precision.</p>
+
+<p>The course’s comprehensive approach linked each learning module to practical, real-world applications. For instance, courses such as Digital Imaging with Illustrator and Advanced Web Design emphasized creative problem-solving, visual storytelling, and applied design thinking. Coding courses in HTML, JavaScript, and PHP strengthened my ability to produce interactive, dynamic web interfaces. Modules on Web SEO, Analytics, and UX/UI Design deepened my understanding of user-centered approaches, data-driven decision-making, and web optimization, while learning e-commerce development and project management enhanced my capacity to coordinate complex workflows, meet deliverables, and translate business requirements into digital solutions.</p>
+
+<p>Importantly, this program also bridged digital media skills with public health applications. Applying my knowledge to transform traditional, paper-based health data into real-time interactive dashboards, I enhanced my ability to provide timely and actionable insights to decision-makers, partner organizations, and end users. By integrating multiple data streams, visualization tools, and collaborative platforms such as GitHub, I ensured analyses were accurate, accessible, and supported evidence-based outbreak control, demonstrating the impact of interdisciplinary expertise in global health contexts.</p>
+
+<p>Overall, this course has strengthened both my technical competencies and professional identity. By combining creative design, coding proficiency, analytics, and project coordination, I am now able to deliver integrated digital solutions that are visually compelling, functionally robust, and strategically effective. This holistic skill set positions me to contribute meaningfully to digital media projects, public health data initiatives, and other complex international projects, underscoring the value of combining technical expertise with professional and analytical skills in today’s professional landscape.</p>
+</section>
+
+<!-- LOGOUT BUTTON -->
+<button class="logout" onclick="logout()" style="margin:2rem auto; display:none; background:#104e8b; color:white; border:none; padding:0.6rem 1rem; border-radius:5px; cursor:pointer; width:120px; font-weight:bold;" onmouseover="this.style.background='#1e90ff'" onmouseout="this.style.background='#104e8b'">Logout</button>
+
+<!-- FOOTER -->
+<footer style="text-align:center; background:#1e90ff; color:white; padding:1.5rem; width:100%; margin-top:auto; font-size:14px; line-height:1.6;">
+  Web Portfolio<br>
+  Mr. Negusu GEBRMICHAEL<br>
+  <span id="footerDateTime"></span>
+</footer>
+
+<script>
+// ===== PROFILE IMAGE PREVIEW =====
+function previewProfileImage(input){
+  if(input.files && input.files[0]){
+    const reader = new FileReader();
+    reader.onload = function(e){
+      document.getElementById('profilePreview').src = e.target.result;
+    }
+    reader.readAsDataURL(input.files[0]);
+  }
+}
+
+// ===== LOGIN & LOGOUT =====
+function login(){
+  const user = document.getElementById('username').value;
+  const pass = document.getElementById('password').value;
+  if(user==='admin' && pass==='123'){
+    localStorage.setItem('loggedIn','true');
+    showContent();
+  } else {
+    alert('Invalid username or password');
+  }
+}
+
+function logout(){
+  localStorage.removeItem('loggedIn');
+  location.reload();
+}
+
+function showContent(){
+  document.getElementById('loginBox').style.display='none';
+  document.getElementById('mainContent').style.display='block';
+  document.querySelector('button.logout').style.display='block';
+}
+
+window.onload = function(){
+  if(localStorage.getItem('loggedIn')==='true'){
+    showContent();
+  } else {
+    document.getElementById('loginBox').style.display='flex';
+    document.getElementById('mainContent').style.display='none';
+  }
+};
+
+// ===== AUTO DATE & TIME FOR FOOTER =====
+function updateFooterDateTime(){
+  const now=new Date();
+  const options={ weekday:'short', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' };
+  document.getElementById('footerDateTime').textContent = now.toLocaleString('en-GB', options);
+}
+setInterval(updateFooterDateTime,1000);
+updateFooterDateTime();
+</script>
+
+<style>
+@keyframes fadeBounce {
+  0% {opacity:0; transform:translateY(-50px);}
+  50% {opacity:1; transform:translateY(10px);}
+  100% {opacity:1; transform:translateY(0);}
+}
+#loginBox { animation: fadeBounce 1s ease; }
+@media(max-width:768px){
+  #loginBox { width:90%; padding:1rem; }
+  #profilePreview { width:140px; height:140px; }
+}
+</style>
+
+</body>
+</html>

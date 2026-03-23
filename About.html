@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About – Mr. Negusu GEBRMICHAEL</title>
+<style>
+body { font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; margin:0; padding:0; background:#f0f8ff; color:#333; display:none; }
+header { background:#1e90ff; color:#fff; padding:2rem; text-align:center; }
+header h1 { margin:0; font-size:2rem; }
+nav { text-align:center; margin-top:1rem; }
+nav a { margin:0 0.3rem; padding:6px 12px; background:#104e8b; border-radius:5px; text-decoration:none; color:#fff; transition:0.3s; font-weight:bold; }
+nav a:hover { background:#1e90ff; }
+section { padding:2rem; max-width:1100px; margin:auto; background:#fff; border-radius:8px; box-shadow:0 2px 8px rgba(0,0,0,0.1); }
+h2 { text-align:center; color:#1e90ff; margin-bottom:1rem; }
+p, li { line-height:1.6; margin-bottom:1rem; text-align:justify; }
+ul { padding-left:1.5rem; }
+button.logout { margin:2rem auto; display:block; background:#104e8b; color:white; border:none; padding:0.6rem 1rem; border-radius:5px; cursor:pointer; transition:0.3s; width:120px; font-weight:bold; }
+button.logout:hover { background:#1e90ff; }
+#loginBox { display:flex; flex-direction:column; align-items:center; justify-content:center; height:100vh; }
+#loginBox img { border-radius:50%; width:150px; height:150px; margin-bottom:1rem; object-fit:cover; }
+#loginBox input { padding:0.5rem; margin:0.3rem 0; border-radius:5px; border:1px solid #ccc; width:200px; }
+#loginBox button { padding:0.6rem 1rem; font-size:1rem; cursor:pointer; border-radius:5px; background:#104e8b; color:#fff; border:none; font-weight:bold; }
+#loginBox button:hover { background:#1e90ff; }
+footer { text-align:center; margin-top:2rem; padding:1rem 0; background:#1e90ff; color:white; font-size:14px; box-shadow:0 -2px 5px rgba(0,0,0,0.1); }
+@media(max-width:768px){ nav a { display:block; margin:0.3rem 0; } section { padding:1rem; } }
+</style>
+</head>
+<body>
+
+<!-- LOGIN INTERFACE -->
+<div id="loginBox">
+  <img src="img/negusu1.jpg" alt="Mr. Negusu GEBRMICHAEL">
+  <h2>Welcome, please log in</h2>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="mainContent">
+<header>
+<h1>About Me – Mr. Negusu GEBRMICHAEL</h1>
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="portfolio.html">Portfolio</a>
+<a href="contact.html">Contact</a>
+<a href="https://www.linkedin.com/in/gebrmichael-negusu-worku-1319a6232/" target="_blank">LinkedIn</a>
+<a href="https://github.com/negusuworku" target="_blank">GitHub</a>
+</nav>
+</header>
+
+<section>
+<h2>About Me</h2>
+<p>With over 30 years of experience, I specialize in data science, public health emergency response, GIS mapping, and epidemiological research across Africa, Asia, the Middle East, Europe, and North America. Throughout my career, I have collaborated with major global organizations, including WHO, UNICEF, CDC, FHI/USAID, and Save the Children.</p>
+
+<p>I hold advanced postgraduate fellow diplomas in Applied Epidemiology (Emory University, Atlanta, USA) and Data Science & Machine Learning (Toronto, Canada). I have contributed to more than 100 public health and field epidemiology research theses at various schools of public health, authored over 10 global publications, and supported numerous national and international health surveys.</p>
+
+<p>Currently, I am developing a personal website to showcase an infographics platform that will host my three decades of information management work from Africa, Asia, Middle East-Europe, USA, and Canada.</p>
+
+<h2>Expertise</h2>
+<ul>
+<li>Data Science & Statistical Modeling: Python, R, SAS, SPSS, STATA</li>
+<li>GIS & Mapping: ArcGIS, ArcGIS Pro, Tableau, Power BI</li>
+<li>Public Health & Field Epidemiology Data Management: Epidemiology, outbreak surveillance, emergency response, risk assessment</li>
+<li>Database Systems: SQL, CesPRO, Epi-Info</li>
+<li>Visualization & Reporting: Infographics, dashboards, data storytelling (Tableau, Power BI)</li>
+<li>Programming: Python, SAS, SQL, JavaScript</li>
+<li>Field Work: Health surveys, GPS/GIS mapping, remote field coordination</li>
+<li>Capacity Building & Training: Designed and delivered specialized courses; guest lecturer at Addis Ababa University, School of Public Health</li>
+<li>Web Development & IT Specialist: MCSE – Microsoft Certified System Engineer</li>
+<li>Languages: English, Amharic</li>
+</ul>
+
+<h2>Projects & Tools</h2>
+<ul>
+<li>Real-time disease outbreak surveillance systems</li>
+<li>High-resolution epidemiological maps for emergencies</li>
+<li>Applied AI & ML in predictive health risk modeling</li>
+<li>Dashboards for vaccination campaigns and refugee health</li>
+<li>Designed health information systems in 10+ countries</li>
+</ul>
+
+<h2>Personal Interests</h2>
+<p>💪 Hitting the gym<br>⚽ Playing football with my children and wife<br>📺 Watching English Premier League — Liverpool FC fan ❤️</p>
+</section>
+
+<button class="logout" onclick="logout()">Logout</button>
+
+<footer>Web Portfolio<br>Mr. Negusu GEBRMICHAEL<br><span id="currentDateTime"></span></footer>
+</div>
+
+<script>
+// ===== LOGIN & LOGOUT with admin / 123 =====
+function login(){
+  const user = document.getElementById('username').value;
+  const pass = document.getElementById('password').value;
+  if(user==='admin' && pass==='123'){ 
+    localStorage.setItem('loggedIn','true'); 
+    document.getElementById('loginBox').style.display='none'; 
+    document.getElementById('mainContent').style.display='block'; 
+    document.body.style.display='block';
+  } else { alert('Invalid username or password'); }
+}
+function logout(){
+  localStorage.removeItem('loggedIn');
+  location.reload();
+}
+
+// ===== Check login on page load =====
+window.onload = function(){
+  if(localStorage.getItem('loggedIn')==='true'){
+    document.getElementById('loginBox').style.display='none';
+    document.getElementById('mainContent').style.display='block';
+    document.body.style.display='block';
+  } else {
+    document.getElementById('loginBox').style.display='flex';
+    document.getElementById('mainContent').style.display='none';
+    document.body.style.display='block';
+  }
+};
+
+// ===== Footer date/time =====
+function updateFooterDateTime(){
+  const now = new Date();
+  const options = { weekday:'short', day:'numeric', month:'long', year:'numeric', hour:'2-digit', minute:'2-digit', second:'2-digit' };
+  document.getElementById('currentDateTime').textContent = now.toLocaleString('en-GB', options);
+}
+setInterval(updateFooterDateTime,1000);
+updateFooterDateTime();
+</script>
+
+</body>
+</html>
